@@ -1,8 +1,8 @@
 @echo off
-title Ahmad Gate Shop Management Software
+title Ahmad Workshop Management Software
 echo ========================================================
-echo   Ahmad Gate Shop - POS, Udhaar Khata & Accounting
-echo   احمد گیٹ شاپ - مینجمنٹ و اکاؤنٹنگ سوفٹ ویئر
+echo   Ahmad Workshop - POS, Udhaar Khata & Accounting
+echo   احمد ورک شاپ - کہروڑپکا ضلع لودھراں
 echo ========================================================
 echo.
 echo Launching Software in Google Chrome / Default Browser...

@@ -4,25 +4,25 @@
  */
 
 const DB_KEYS = {
-  SETTINGS: 'ahmad_gate_settings',
-  ITEMS: 'ahmad_gate_items',
-  CUSTOMERS: 'ahmad_gate_customers',
-  SALES: 'ahmad_gate_sales',
-  EXPENSES: 'ahmad_gate_expenses',
-  CASHBOOK: 'ahmad_gate_cashbook'
+  SETTINGS: 'ahmad_workshop_settings',
+  ITEMS: 'ahmad_workshop_items',
+  CUSTOMERS: 'ahmad_workshop_customers',
+  SALES: 'ahmad_workshop_sales',
+  EXPENSES: 'ahmad_workshop_expenses',
+  CASHBOOK: 'ahmad_workshop_cashbook'
 };
 
 // Initial Clean Company Settings
 const DEFAULT_SETTINGS = {
-  companyNameUrdu: 'احمد گیٹ شاپ',
-  companyNameEng: 'Ahmad Gate Shop',
+  companyNameUrdu: 'احمد ورک شاپ',
+  companyNameEng: 'Ahmad Workshop',
   tagline: 'تمام اقسام کے گیٹس، جستی جالیاں، اینگل، پائپ اور آئرن ورکس',
   phone: '0300-0000000',
-  address: 'مین روڈ، ورکشاپ',
+  address: 'کہروڑپکا ضلع لودھراں',
   currency: 'روپے',
   currencySymbol: 'Rs.',
   invoiceFooterNote: 'خریدا ہوا مال رسید کے بغیر واپس نہیں ہوگا۔ شکریہ!',
-  branch: 'مین برانچ'
+  branch: 'کہروڑپکا'
 };
 
 // Zero / Clean Initial Data

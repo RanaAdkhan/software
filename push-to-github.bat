@@ -1,8 +1,8 @@
 @echo off
-title Push Ahmad Gate Shop to GitHub and Deploy Live
+title Push Ahmad Workshop to GitHub and Deploy Live
 echo ========================================================
-echo   Ahmad Gate Shop - GitHub Push & Live Deploy
-echo   احمد گیٹ شاپ - لائیو گٹ ہب ڈپلائی
+echo   Ahmad Workshop - GitHub Push & Live Deploy
+echo   احمد ورک شاپ (کہروڑپکا ضلع لودھراں) - لائیو گٹ ہب ڈپلائی
 echo ========================================================
 echo.
 echo Remote Repository: https://github.com/RanaAdkhan/software.git
