@@ -1,35 +1,34 @@
 @echo off
 title Push to GitHub and Deploy Live
 echo ========================================================
-echo   Push Gate and Mesh Software to GitHub Pages
+echo   Dar-ul-Taqwa Software - GitHub Push & Live Deploy
 echo ========================================================
 echo.
-set /p REPO_URL="Enter your GitHub Repository URL (e.g. https://github.com/YourUsername/dar-ul-taqwa-pos.git): "
-if "%REPO_URL%"=="" (
-    echo No URL entered. Exiting.
-    pause
-    exit
-)
-
+echo Remote Repository: https://github.com/RanaAdkhan/software.git
 echo.
-echo Adding remote origin...
-git remote remove origin 2>nul
-git remote add origin %REPO_URL%
-
-echo.
-echo Pushing code to GitHub main branch...
+echo Pushing latest code to GitHub (main branch)...
 git push -u origin main
 
-echo.
-echo ========================================================
-echo  Code uploaded to GitHub successfully!
-echo.
-echo  To make it live on internet (GitHub Pages):
-echo  1. Go to your GitHub repository in browser
-echo  2. Click on "Settings" -> "Pages" (on left menu)
-echo  3. Under "Build and deployment" -> Source: select "Deploy from a branch"
-echo  4. Branch: select "main" and folder "/ (root)", then click Save
-echo  5. In 1-2 minutes, your website will be live worldwide!
-echo ========================================================
+if %ERRORLEVEL% EQU 0 (
+    echo.
+    echo ========================================================
+    echo  [SUCCESS] Code uploaded to GitHub successfully!
+    echo ========================================================
+    echo.
+    echo  Ab Live Website chalane k liye:
+    echo  1. Browser me open karein: https://github.com/RanaAdkhan/software/settings/pages
+    echo  2. "Build and deployment" me "Deploy from a branch" select karein
+    echo  3. Branch me "main" aur "/ (root)" select kr k SAVE pr click karein.
+    echo.
+    echo  Aapki Live Website ka link ye hoga:
+    echo  👉 https://ranaadkhan.github.io/software/
+    echo ========================================================
+) else (
+    echo.
+    echo ========================================================
+    echo  [NOTICE] Agar login ka popup aya hai to GitHub sign in karein.
+    echo ========================================================
+)
+
 echo.
 pause
