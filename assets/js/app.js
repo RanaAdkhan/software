@@ -78,27 +78,29 @@ function setupEventListeners() {
 }
 
 function toggleMobileSidebar() {
-  const sidebar = document.getElementById('sidebar');
+  const drawer = document.getElementById('mobileSidebar');
   const backdrop = document.getElementById('sidebarBackdrop');
-  if (sidebar) {
-    if (sidebar.classList.contains('mobile-open')) {
+  if (drawer && backdrop) {
+    if (drawer.classList.contains('drawer-open')) {
       closeMobileSidebar();
     } else {
-      sidebar.classList.remove('mobile-closed');
-      sidebar.classList.add('mobile-open');
-      if (backdrop) backdrop.classList.remove('hidden');
+      drawer.classList.remove('drawer-closed');
+      drawer.classList.add('drawer-open');
+      backdrop.classList.remove('hidden');
     }
   }
 }
 
 function closeMobileSidebar() {
-  const sidebar = document.getElementById('sidebar');
+  const drawer = document.getElementById('mobileSidebar');
   const backdrop = document.getElementById('sidebarBackdrop');
-  if (sidebar) {
-    sidebar.classList.remove('mobile-open');
-    sidebar.classList.add('mobile-closed');
+  if (drawer) {
+    drawer.classList.remove('drawer-open');
+    drawer.classList.add('drawer-closed');
   }
-  if (backdrop) backdrop.classList.add('hidden');
+  if (backdrop) {
+    backdrop.classList.add('hidden');
+  }
 }
 
 function switchTab(tabId) {

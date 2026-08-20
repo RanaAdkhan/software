@@ -116,17 +116,17 @@ input[type="number"], input[type="text"], input[type="date"], select {
 }
 
 /* Mobile Sidebar Drawer */
-#sidebar {
+#mobileSidebar {
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(100%);
 }
 
-@media (max-width: 767px) {
-  #sidebar.mobile-closed {
-    transform: translateX(100%);
-  }
-  #sidebar.mobile-open {
-    transform: translateX(0);
-  }
+#mobileSidebar.drawer-open {
+  transform: translateX(0) !important;
+}
+
+#mobileSidebar.drawer-closed {
+  transform: translateX(100%) !important;
 }
 
 /* Mobile Bottom Navigation Bar */
