@@ -77,8 +77,34 @@ function setupEventListeners() {
   });
 }
 
+function toggleMobileSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (sidebar) {
+    if (sidebar.classList.contains('mobile-open')) {
+      closeMobileSidebar();
+    } else {
+      sidebar.classList.remove('mobile-closed');
+      sidebar.classList.add('mobile-open');
+      if (backdrop) backdrop.classList.remove('hidden');
+    }
+  }
+}
+
+function closeMobileSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (sidebar) {
+    sidebar.classList.remove('mobile-open');
+    sidebar.classList.add('mobile-closed');
+  }
+  if (backdrop) backdrop.classList.add('hidden');
+}
+
 function switchTab(tabId) {
   currentTab = tabId;
+  closeMobileSidebar();
+
   document.querySelectorAll('.tab-content').forEach(tab => {
     tab.classList.add('hidden');
   });
@@ -89,7 +115,7 @@ function switchTab(tabId) {
     activeTabEl.classList.add('animate-fade-in');
   }
 
-  // Update nav active states
+  // Update Desktop nav active states
   document.querySelectorAll('[data-tab]').forEach(btn => {
     if (btn.getAttribute('data-tab') === tabId) {
       btn.classList.add('bg-cyan-700', 'text-white', 'font-bold');
@@ -99,6 +125,20 @@ function switchTab(tabId) {
       btn.classList.add('text-slate-200', 'hover:bg-cyan-800');
     }
   });
+
+  // Update Mobile bottom nav active states
+  document.querySelectorAll('[data-mobile-tab]').forEach(btn => {
+    if (btn.getAttribute('data-mobile-tab') === tabId) {
+      btn.classList.add('active', 'text-cyan-400');
+      btn.classList.remove('text-slate-400');
+    } else {
+      btn.classList.remove('active', 'text-cyan-400');
+      btn.classList.add('text-slate-400');
+    }
+  });
+
+  // Scroll to top on tab switch
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 
   // Render specific tab data
   if (tabId === 'dashboard') renderDashboard();
