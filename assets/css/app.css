@@ -1,0 +1,133 @@
+/* Google Fonts for Urdu & English */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --font-urdu: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-arabic-sans: 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-english: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --primary-teal: #0e7490;
+  --primary-blue: #2563eb;
+  --primary-orange: #ea580c;
+  --primary-green: #16a34a;
+  --primary-red: #dc2626;
+  --header-bg: #479bb3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-arabic-sans);
+  background-color: #f1f5f9;
+  color: #1e293b;
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* Urdu Nastaliq styling for Urdu text */
+.urdu-text, .urdu-font {
+  font-family: var(--font-urdu);
+  line-height: 2.2;
+}
+
+.arabic-sans {
+  font-family: var(--font-arabic-sans);
+}
+
+.english-font {
+  font-family: var(--font-english);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Top Header */
+.top-navbar {
+  background: linear-gradient(135deg, #4489a2 0%, #367389 100%);
+  color: #ffffff;
+}
+
+/* Dashboard Action Cards */
+.dash-card {
+  transition: all 0.25s ease-in-out;
+  border-top: 4px solid transparent;
+}
+.dash-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.12);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Print Styling */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableArea, #printableArea * {
+    visibility: visible;
+  }
+  #printableArea {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    background: white;
+    color: black;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Thermal 80mm Print Layout */
+.thermal-receipt {
+  width: 78mm;
+  font-size: 12px;
+  margin: 0 auto;
+  padding: 8px;
+  background: white;
+}
+
+/* Badge styles */
+.badge-cash {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+.badge-udhaar {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+.badge-partial {
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}

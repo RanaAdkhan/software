@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دار التقوی گیٹ اینڈ جالی انڈسٹری - مینجمنٹ و اکاؤنٹنگ سسٹم</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js for Monthly Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col font-sans select-none">
+
+  <!-- ================= TOP HEADER (Screenshot Style) ================= -->
+  <header class="top-navbar shadow-md px-4 py-2.5 flex justify-between items-center z-30 sticky top-0">
+    <div class="flex items-center gap-3">
+      <div class="bg-white/20 p-2 rounded-lg backdrop-blur-sm flex items-center justify-center">
+        <span class="text-2xl">🕌</span>
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-black urdu-text leading-tight text-white tracking-wide company-name-urdu">
+          دار التقوی گیٹ اینڈ جالی انڈسٹری
+        </h1>
+        <p class="text-xs text-cyan-100 font-medium company-tagline hidden md:block">
+          تمام اقسام کے گیٹس، جستی جالیاں، خاردار تار اور آئرن ورکس مینجمنٹ
+        </p>
+      </div>
+      <button onclick="location.reload()" title="ریفریش کریں" class="mr-2 p-1.5 rounded-full hover:bg-white/20 text-white transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Top Right Quick Controls -->
+    <div class="flex items-center gap-3">
+      <!-- Live Clock -->
+      <div id="liveClock" class="hidden lg:block text-xs font-semibold bg-black/20 px-3 py-1.5 rounded-md text-cyan-50">
+        لوڈ ہو رہا ہے...
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <button onclick="switchTab('pos')" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded shadow flex items-center gap-1 transition">
+        <span>+ نیا بل (POS)</span>
+      </button>
+
+      <!-- Branch Dropdown -->
+      <div class="bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded border border-white/30 hidden sm:flex items-center gap-1">
+        <span>📍 مین برانچ</span>
+      </div>
+
+      <!-- Profile Avatar -->
+      <div class="flex items-center gap-2 bg-black/20 p-1 px-2 rounded-full cursor-pointer hover:bg-black/30 transition">
+        <div class="w-7 h-7 rounded-full bg-cyan-200 text-cyan-900 flex items-center justify-center font-bold text-xs">
+          👤
+        </div>
+        <span class="text-xs font-bold text-white hidden md:inline">ایڈمن مینیجر</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTAINER (Sidebar + Content) ================= -->
+  <div class="flex flex-1 overflow-hidden">
+    
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="w-56 bg-slate-900 text-slate-300 flex-shrink-0 flex flex-col justify-between py-3 shadow-xl z-20">
+      <nav class="space-y-1 px-2 text-sm font-medium">
+        <a href="#" data-tab="dashboard" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-cyan-700 text-white font-bold transition">
+          <span class="text-lg">📊</span>
+          <span>ڈیش بورڈ (Dashboard)</span>
+        </a>
+        <a href="#" data-tab="pos" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 transition">
+          <span class="text-lg">🛒</span>
+          <span>نیا بل / سیلز (POS)</span>
+        </a>
+        <a href="#" data-tab="cashbook" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 transition">
+          <span class="text-lg">💰</span>
+          <span>روزنامچہ (آمدن و خرچ)</span>
+        </a>
+        <a href="#" data-tab="customers" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 transition">
+          <span class="text-lg">👥</span>
+          <span>کسٹمر کھاتہ و ادھار</span>
+        </a>
+        <a href="#" data-tab="stock" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 transition">
+          <span class="text-lg">📦</span>
+          <span>اسٹاک و آئٹمز</span>
+        </a>
+        <a href="#" data-tab="reports" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 transition">
+          <span class="text-lg">📈</span>
+          <span>ماہانہ رپورٹس و تجزیات</span>
+        </a>
+        <a href="#" data-tab="settings" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 transition">
+          <span class="text-lg">⚙️</span>
+          <span>بیک اپ و سیٹنگز</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="px-3 pt-3 border-t border-slate-800 text-center">
+        <div class="text-xs text-slate-400 font-semibold mb-1">Gate & Mesh Works v2.0</div>
+        <div class="text-[11px] text-emerald-400 flex items-center justify-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>سسٹم آن لائن اور محفوظ ہے</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= CONTENT AREA ================= -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-6 bg-slate-100">
+
+      <!-- ================= 1. TAB: DASHBOARD ================= -->
+      <section id="tab-dashboard" class="tab-content space-y-6">
+        
+        <!-- Top Sub-Navigation Tabs (Matching Screenshot) -->
+        <div class="bg-white rounded-xl p-2 shadow-sm border flex flex-wrap gap-2 items-center justify-between">
+          <div class="flex gap-2">
+            <button onclick="switchTab('dashboard')" class="px-4 py-1.5 bg-cyan-700 text-white rounded-lg text-sm font-bold shadow">مین (Main)</button>
+            <button onclick="switchTab('cashbook')" class="px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-sm font-semibold">روزانہ آمدن و کیش بک</button>
+            <button onclick="openStockInModal('ITEM-104')" class="px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-sm font-semibold">براہ راست مال آمد</button>
+            <button onclick="switchTab('reports')" class="px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-sm font-semibold">ماہانہ رپورٹس</button>
+            <button onclick="switchTab('stock')" class="px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-sm font-semibold">آئٹمز لسٹ</button>
+          </div>
+          <div class="text-xs text-slate-500 font-bold px-2">
+            کمپنی مینجمنٹ ڈیش بورڈ
+          </div>
+        </div>
+
+        <!-- Banner / Welcome Header -->
+        <div class="text-center py-2">
+          <h2 class="text-2xl font-black text-slate-800 urdu-text">مین کنٹرول پینل</h2>
+          <p class="text-sm text-slate-600 font-medium">
+            گیٹس، جالیوں کے اسٹاک، روزانہ کی فروخت، آمدن اور کسٹمر ادھار کے تمام اہم کام ایک ہی جگہ سے سرانجام دیں۔
+          </p>
+        </div>
+
+        <!-- Four Action Cards (Exact Screenshot Concept) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Card 1: Monthly Demand / Reports -->
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 dash-card text-center flex flex-col justify-between" style="border-top-color: #f59e0b;">
+            <div>
+              <div class="w-12 h-12 mx-auto bg-amber-50 rounded-full flex items-center justify-center text-2xl mb-3 text-amber-600">
+                📊
+              </div>
+              <h3 class="text-lg font-black text-slate-800 mb-1">ماہانہ رپورٹس و تجزیات</h3>
+              <p class="text-xs text-slate-500 mb-4">پورے مہینے کی کل سیلز، اخراجات، منافع اور ادھار کی مکمل رپورٹ دیکھیں۔</p>
+            </div>
+            <button onclick="switchTab('reports')" class="w-full py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-bold text-sm shadow transition">
+              ماہانہ رپورٹ کھولیں
+            </button>
+          </div>
+
+          <!-- Card 2: Direct Stock In -->
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 dash-card text-center flex flex-col justify-between" style="border-top-color: #10b981;">
+            <div>
+              <div class="w-12 h-12 mx-auto bg-emerald-50 rounded-full flex items-center justify-center text-2xl mb-3 text-emerald-600">
+                🛒
+              </div>
+              <h3 class="text-lg font-black text-slate-800 mb-1">براہ راست اسٹاک داخل</h3>
+              <p class="text-xs text-slate-500 mb-4">خریدے ہوئے نئے گیٹ، جالیوں کے رول یا تار براہ راست اسٹاک میں شامل کریں۔</p>
+            </div>
+            <button onclick="switchTab('stock')" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-sm shadow transition">
+              براہ راست اسٹاک داخل کریں
+            </button>
+          </div>
+
+          <!-- Card 3: Daily Income & Expense -->
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 dash-card text-center flex flex-col justify-between" style="border-top-color: #0284c7;">
+            <div>
+              <div class="w-12 h-12 mx-auto bg-cyan-50 rounded-full flex items-center justify-center text-2xl mb-3 text-cyan-600">
+                💰
+              </div>
+              <h3 class="text-lg font-black text-slate-800 mb-1">روزانہ آمدن و کیش بک</h3>
+              <p class="text-xs text-slate-500 mb-4">آج وصول ہونے والی نقد رقم، ادھار وصولی اور روزانہ کے اخراجات درج کریں۔</p>
+            </div>
+            <button onclick="switchTab('cashbook')" class="w-full py-2 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg font-bold text-sm shadow transition">
+              روزانہ روزنامچہ درج کریں
+            </button>
+          </div>
+
+          <!-- Card 4: New Sale / Stock Out -->
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 dash-card text-center flex flex-col justify-between" style="border-top-color: #ef4444;">
+            <div>
+              <div class="w-12 h-12 mx-auto bg-red-50 rounded-full flex items-center justify-center text-2xl mb-3 text-red-600">
+                🏷️
+              </div>
+              <h3 class="text-lg font-black text-slate-800 mb-1">نئی سیل و اسٹاک آؤٹ</h3>
+              <p class="text-xs text-slate-500 mb-4">گاہک کے لیے نقد یا ادھار کا بل کاٹیں اور خوبصورت اردو رسید پرنٹ کریں۔</p>
+            </div>
+            <button onclick="switchTab('pos')" class="w-full py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold text-sm shadow transition">
+              نیا بل / سیل بنائیں
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Live Financial Summary Metrics -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm">
+            <div class="text-xs font-bold text-slate-500">آج کی کل سیلز</div>
+            <div id="dashTodaySales" class="text-lg font-black text-cyan-800 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm">
+            <div class="text-xs font-bold text-slate-500">آج کی نقد آمدن</div>
+            <div id="dashTodayIncome" class="text-lg font-black text-emerald-600 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm">
+            <div class="text-xs font-bold text-slate-500">آج کے اخراجات</div>
+            <div id="dashTodayExpenses" class="text-lg font-black text-red-600 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm">
+            <div class="text-xs font-bold text-slate-500">مارکیٹ میں کل ادھار</div>
+            <div id="dashTotalUdhaar" class="text-lg font-black text-amber-600 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm">
+            <div class="text-xs font-bold text-slate-500">اس ماہ کی کل سیلز</div>
+            <div id="dashMonthSales" class="text-lg font-black text-slate-800 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm">
+            <div class="text-xs font-bold text-slate-500">اس ماہ کا منافع/بچت</div>
+            <div id="dashMonthProfit" class="text-lg font-black text-emerald-700 mt-1">0 روپے</div>
+          </div>
+        </div>
+
+        <!-- Recent Sales Table & Quick Khata -->
+        <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+          <div class="p-4 bg-slate-50 border-b flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🧾</span>
+              <h3 class="font-black text-slate-800">حالیہ سیلز بل اور رسیدیں</h3>
+            </div>
+            <button onclick="switchTab('pos')" class="text-xs bg-cyan-700 text-white font-bold px-3 py-1 rounded hover:bg-cyan-800 transition">
+              + نیا بل بنائیں
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-xs font-bold text-slate-600 border-b">
+                  <th class="p-3">بل نمبر</th>
+                  <th class="p-3">تاریخ</th>
+                  <th class="p-3">کسٹمر کا نام</th>
+                  <th class="p-3">کل رقم</th>
+                  <th class="p-3">وصول رقم</th>
+                  <th class="p-3">اسٹیٹس</th>
+                  <th class="p-3 text-left">ایکشن</th>
+                </tr>
+              </thead>
+              <tbody id="dashRecentSalesTbody" class="divide-y divide-slate-100">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= 2. TAB: POS & NEW SALE ================= -->
+      <section id="tab-pos" class="tab-content hidden space-y-4">
+        
+        <div class="flex justify-between items-center bg-white p-3.5 rounded-xl border shadow-sm">
+          <div>
+            <h2 class="text-xl font-black text-cyan-900 urdu-text leading-none">نیا سیلز انوائس / بل بنائیں</h2>
+            <p class="text-xs text-slate-500">گیٹ، جالیاں اور دیگر اشیاء منتخب کر کے بل جنریٹ کریں</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openAddCustomerModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded shadow transition">
+              + نیا گاہک درج کریں
+            </button>
+            <button onclick="openAddProductModal()" class="px-3 py-1.5 bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-bold rounded shadow transition">
+              + نیا آئٹم شامل کریں
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          
+          <!-- Items Catalog (Left Side in RTL) -->
+          <div class="lg:col-span-7 space-y-3">
+            
+            <!-- Filter Bar & Search -->
+            <div class="bg-white p-3 rounded-xl border shadow-sm flex flex-col sm:flex-row gap-2 justify-between">
+              <input type="text" id="posItemSearch" oninput="renderPOSItemsGrid()" placeholder="🔍 آئٹم یا جالی کا نام تلاش کریں..." 
+                class="border rounded-lg px-3 py-1.5 text-sm w-full sm:w-64 focus:ring-2 focus:ring-cyan-600 focus:outline-none">
+              
+              <!-- Category Filter Buttons -->
+              <div class="flex gap-1 overflow-x-auto pb-1 text-xs">
+                <button onclick="filterPOSCategory('ALL')" data-cat="ALL" class="pos-cat-btn px-2.5 py-1 bg-cyan-700 text-white rounded-lg font-bold">تمام</button>
+                <button onclick="filterPOSCategory('گیٹس')" data-cat="گیٹس" class="pos-cat-btn px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">گیٹس</button>
+                <button onclick="filterPOSCategory('جالیاں')" data-cat="جالیاں" class="pos-cat-btn px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">جالیاں</button>
+                <button onclick="filterPOSCategory('تار')" data-cat="تار" class="pos-cat-btn px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">تار</button>
+                <button onclick="filterPOSCategory('گرلز')" data-cat="گرلز" class="pos-cat-btn px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">گرلز</button>
+                <button onclick="filterPOSCategory('پائپ')" data-cat="پائپ" class="pos-cat-btn px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">پائپ و اینگل</button>
+              </div>
+            </div>
+
+            <!-- Items Cards Grid -->
+            <div id="posItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-[580px] overflow-y-auto p-1">
+              <!-- Injected via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Invoice Cart & Checkout (Right Side in RTL) -->
+          <div class="lg:col-span-5 bg-white p-4 rounded-xl border shadow-sm flex flex-col justify-between h-full">
+            
+            <div class="space-y-3">
+              <!-- Customer Selection -->
+              <div class="border-b pb-3">
+                <div class="flex justify-between items-center mb-1">
+                  <label class="text-xs font-bold text-slate-700">گاہک / کسٹمر منتخب کریں:</label>
+                  <input type="date" id="saleDate" class="text-xs border rounded px-2 py-0.5 text-slate-600 bg-slate-50">
+                </div>
+                <select id="saleCustomerSelect" class="w-full border rounded-lg p-2 text-sm font-semibold bg-slate-50 focus:ring-2 focus:ring-cyan-600 focus:outline-none">
+                  <!-- Injected via JS -->
+                </select>
+                <div id="posCustomerPrevBalInfo" class="text-xs mt-1"></div>
+              </div>
+
+              <!-- Cart Items Table -->
+              <div class="max-h-64 overflow-y-auto border rounded-lg">
+                <table class="w-full text-right border-collapse text-xs">
+                  <thead class="bg-slate-100 sticky top-0 font-bold text-slate-600 border-b">
+                    <tr>
+                      <th class="p-2">آئٹم</th>
+                      <th class="p-2 text-center">مقدار</th>
+                      <th class="p-2 text-center">ریٹ</th>
+                      <th class="p-2 text-center">کل</th>
+                      <th class="p-2 text-center">حذف</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cartTbody" class="divide-y">
+                    <!-- Injected via JS -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Calculation Details -->
+              <div class="bg-slate-50 p-3 rounded-lg border space-y-2 text-sm">
+                <div class="flex justify-between text-slate-600">
+                  <span>کل سامان کی قیمت:</span>
+                  <span id="cartSubtotal" class="font-bold text-slate-800">0 روپے</span>
+                </div>
+
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-600">رعایت / ڈسکاؤنٹ:</span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="cartDiscount" value="0" min="0" oninput="renderCart()" 
+                      class="w-24 border rounded px-2 py-0.5 text-left font-bold text-emerald-600 bg-white">
+                    <span class="text-xs text-slate-500">روپے</span>
+                  </div>
+                </div>
+
+                <div class="flex justify-between items-center border-t pt-1.5">
+                  <span class="font-black text-slate-900 text-base">خالص بل (Grand Total):</span>
+                  <span id="cartGrandTotal" class="font-black text-lg text-cyan-800">0 روپے</span>
+                </div>
+
+                <!-- Quick Payment Select Buttons -->
+                <div class="flex gap-2 pt-1">
+                  <button type="button" onclick="setPaymentQuick('full-cash')" class="flex-1 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 rounded text-xs font-bold transition">
+                    ✓ پورا کیش وصول
+                  </button>
+                  <button type="button" onclick="setPaymentQuick('full-udhaar')" class="flex-1 py-1 bg-red-100 hover:bg-red-200 text-red-800 rounded text-xs font-bold transition">
+                    ✕ پورا ادھار کھاتہ
+                  </button>
+                </div>
+
+                <!-- Cash Paid and Balance Due -->
+                <div class="grid grid-cols-2 gap-2 pt-1 border-t">
+                  <div>
+                    <label class="text-xs font-bold text-emerald-700 block mb-0.5">نقد وصولی (Paid):</label>
+                    <input type="number" id="cartPaidAmount" min="0" value="0" oninput="onPaidAmountInput()" 
+                      class="w-full border rounded px-2 py-1 text-base font-extrabold text-emerald-600 bg-white focus:ring-1 focus:ring-emerald-500">
+                  </div>
+                  <div>
+                    <label class="text-xs font-bold text-red-700 block mb-0.5">بقایا ادھار (Due):</label>
+                    <div id="cartDueAmount" class="w-full border bg-slate-100 rounded px-2 py-1 text-base font-extrabold text-red-600 text-center">
+                      0 روپے
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Note / Remarks -->
+                <div>
+                  <input type="text" id="saleNotes" placeholder="کوئی اضافی تفصیل یا سائیٹ کا پتہ لکھیں..." 
+                    class="w-full border rounded px-2 py-1 text-xs text-slate-600 bg-white">
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-2 mt-4 pt-2 border-t">
+              <button onclick="clearCart()" class="px-3 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-bold transition">
+                صاف کریں
+              </button>
+              <button onclick="submitNewSale()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-black text-base shadow-md flex items-center justify-center gap-2 transition">
+                <span>🖨️ بل محفوظ اور پرنٹ کریں</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= 3. TAB: DAILY CASH BOOK & ROZNAMCHA ================= -->
+      <section id="tab-cashbook" class="tab-content hidden space-y-4">
+        
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 rounded-xl border shadow-sm gap-3">
+          <div>
+            <h2 class="text-xl font-black text-slate-800 urdu-text">روزنامچہ - روزانہ کی آمدن و اخراجات</h2>
+            <p class="text-xs text-slate-500">دن بھر کی کل کیش آمدن، ادھار وصولی اور اخراجات کا حساب کتاب</p>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1 bg-slate-50 p-1.5 border rounded-lg">
+              <span class="text-xs font-bold text-slate-600">تاریخ منتخب کریں:</span>
+              <input type="date" id="cbDate" onchange="renderCashBook()" class="border rounded px-2 py-1 text-xs font-bold text-slate-700">
+            </div>
+            <button onclick="openModal('modalAddExpense')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-xs font-bold shadow transition">
+              + نیا خرچہ درج کریں
+            </button>
+          </div>
+        </div>
+
+        <!-- Cash In Hand / Balance Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-emerald-800 mb-1">آج کی کل نقد آمدن (Cash IN)</div>
+            <div id="cbTotalIn" class="text-2xl font-black text-emerald-700">0 روپے</div>
+            <div class="text-[11px] text-emerald-600 mt-1">سیلز کیش + ادھار ریکوری</div>
+          </div>
+          <div class="bg-red-50 border border-red-200 p-4 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-red-800 mb-1">آج کے کل اخراجات (Cash OUT)</div>
+            <div id="cbTotalOut" class="text-2xl font-black text-red-700">0 روپے</div>
+            <div class="text-[11px] text-red-600 mt-1">خام مال + مزدوری + بجلی و متفرق</div>
+          </div>
+          <div class="bg-cyan-50 border border-cyan-200 p-4 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-cyan-900 mb-1">آج کا نیٹ کیش بیلنس (Cash in Hand)</div>
+            <div id="cbNetBalance" class="text-2xl font-black text-cyan-800">0 روپے</div>
+            <div class="text-[11px] text-cyan-700 mt-1">آمدن منفی اخراجات</div>
+          </div>
+        </div>
+
+        <!-- Two Columns: Cash IN vs Cash OUT -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          
+          <!-- Daily Inflow Table -->
+          <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+            <div class="p-3 bg-emerald-600 text-white font-bold flex justify-between items-center text-sm">
+              <span>📥 روزانہ کی آمدن کی تفصیل (Cash In)</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 border-b font-bold text-slate-600">
+                    <th class="p-2.5">نمبر</th>
+                    <th class="p-2.5">قسم</th>
+                    <th class="p-2.5">تفصیل</th>
+                    <th class="p-2.5 text-left">رقم</th>
+                  </tr>
+                </thead>
+                <tbody id="cbInTbody" class="divide-y">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Daily Outflow Table -->
+          <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+            <div class="p-3 bg-red-600 text-white font-bold flex justify-between items-center text-sm">
+              <span>📤 روزانہ کے اخراجات کی تفصیل (Cash Out)</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 border-b font-bold text-slate-600">
+                    <th class="p-2.5">نمبر</th>
+                    <th class="p-2.5">کیٹیگری</th>
+                    <th class="p-2.5">تفصیل / ادائیگی بنام</th>
+                    <th class="p-2.5 text-left">رقم</th>
+                    <th class="p-2.5 text-center">حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="cbOutTbody" class="divide-y">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ================= 4. TAB: CUSTOMER KHATA & UDHAAR ================= -->
+      <section id="tab-customers" class="tab-content hidden space-y-4">
+        
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 rounded-xl border shadow-sm gap-3">
+          <div>
+            <h2 class="text-xl font-black text-slate-800 urdu-text">کسٹمر کھاتہ و ادھار کا انتظام</h2>
+            <p class="text-xs text-slate-500">تمام گاہکوں کا مکمل ریکارڈ، بقایا ادھار، وصولیاں اور لیجر اسٹیٹمنٹ</p>
+          </div>
+          <button onclick="openAddCustomerModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow transition">
+            + نیا کسٹمر شامل کریں
+          </button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-red-50 border border-red-200 p-4 rounded-xl shadow-sm flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-red-800">مارکیٹ میں کل بقایا ادھار (Total Udhaar)</div>
+              <div id="customersTotalUdhaarCount" class="text-2xl font-black text-red-700 mt-1">0 روپے</div>
+            </div>
+            <div class="text-3xl">⚠️</div>
+          </div>
+          <div class="bg-cyan-50 border border-cyan-200 p-4 rounded-xl shadow-sm flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-cyan-800">کل رجسٹرڈ گاہک (Total Customers)</div>
+              <div id="customersCount" class="text-2xl font-black text-cyan-900 mt-1">0</div>
+            </div>
+            <div class="text-3xl">👥</div>
+          </div>
+        </div>
+
+        <!-- Customers Table & Search -->
+        <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+          <div class="p-3 bg-slate-50 border-b flex justify-between items-center">
+            <input type="text" id="customerSearchInput" oninput="renderCustomers()" placeholder="🔍 کسٹمر کا نام یا فون نمبر تلاش کریں..." 
+              class="border rounded-lg px-3 py-1.5 text-xs w-full sm:w-72 focus:ring-2 focus:ring-cyan-600 focus:outline-none">
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-xs font-bold text-slate-600 border-b">
+                  <th class="p-3">گاہک کا نام و تفصیل</th>
+                  <th class="p-3">فون نمبر</th>
+                  <th class="p-3">پتہ / علاقہ</th>
+                  <th class="p-3">کل واجب الادا ادھار</th>
+                  <th class="p-3 text-left">کارروائی / ایکشن</th>
+                </tr>
+              </thead>
+              <tbody id="customersTbody" class="divide-y">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= 5. TAB: STOCK & INVENTORY ================= -->
+      <section id="tab-stock" class="tab-content hidden space-y-4">
+        
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 rounded-xl border shadow-sm gap-3">
+          <div>
+            <h2 class="text-xl font-black text-slate-800 urdu-text">اسٹاک و انوینٹری کنٹرول</h2>
+            <p class="text-xs text-slate-500">گیٹس، جالیاں، گرلز اور خام مال کا موجودہ اسٹاک اور ریٹ لسٹ</p>
+          </div>
+          <button onclick="openAddProductModal()" class="px-4 py-2 bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-bold rounded-lg shadow transition">
+            + نیا آئٹم داخل کریں
+          </button>
+        </div>
+
+        <!-- Stock Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white border p-4 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-slate-500">اسٹاک کی کل تخمینی مالیت</div>
+            <div id="stockTotalValue" class="text-xl font-black text-cyan-800 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white border p-4 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-slate-500">کل اقسام کی پراڈکٹس</div>
+            <div id="stockTotalItemsCount" class="text-xl font-black text-slate-800 mt-1">0</div>
+          </div>
+          <div class="bg-white border p-4 rounded-xl shadow-sm">
+            <div class="text-xs font-bold text-red-500">کم اسٹاک والے آئٹمز الرٹ</div>
+            <div id="stockLowCount" class="text-xl font-black text-red-600 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Stock Table -->
+        <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+          <div class="p-3 bg-slate-50 border-b flex flex-col sm:flex-row gap-2 justify-between items-center">
+            <input type="text" id="stockSearchInput" oninput="renderStock()" placeholder="🔍 پراڈکٹ تلاش کریں..." 
+              class="border rounded-lg px-3 py-1.5 text-xs w-full sm:w-72 focus:ring-2 focus:ring-cyan-600 focus:outline-none">
+            
+            <select id="stockCatFilter" onchange="renderStock()" class="border rounded-lg px-3 py-1.5 text-xs bg-white text-slate-700">
+              <option value="ALL">تمام کیٹیگریز</option>
+              <option value="گیٹس">گیٹس (Gates)</option>
+              <option value="جالیاں">جالیاں (Wire Mesh)</option>
+              <option value="تار">تار و خاردار تار</option>
+              <option value="گرلز">گرلز (Grills)</option>
+              <option value="پائپ">پائپ و اینگل آئرن</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-xs font-bold text-slate-600 border-b">
+                  <th class="p-3">پراڈکٹ کا نام</th>
+                  <th class="p-3">کیٹیگری</th>
+                  <th class="p-3">اکائی (Unit)</th>
+                  <th class="p-3">لاگت خرید</th>
+                  <th class="p-3">فروخت ریٹ</th>
+                  <th class="p-3">موجودہ اسٹاک</th>
+                  <th class="p-3 text-left">ایکشن</th>
+                </tr>
+              </thead>
+              <tbody id="stockTbody" class="divide-y">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= 6. TAB: MONTHLY REPORTS & ANALYTICS ================= -->
+      <section id="tab-reports" class="tab-content hidden space-y-4">
+        
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 rounded-xl border shadow-sm gap-3">
+          <div>
+            <h2 class="text-xl font-black text-slate-800 urdu-text">ماہانہ مالیاتی رپورٹ و منافع کا تجزیہ</h2>
+            <p class="text-xs text-slate-500">پورے مہینے کی کل سیلز، آمدن، اخراجات، دیا گیا ادھار اور خالص منافع</p>
+          </div>
+          
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1 bg-slate-50 p-1.5 border rounded-lg">
+              <span class="text-xs font-bold text-slate-600">مہینہ منتخب کریں:</span>
+              <input type="month" id="reportMonth" onchange="renderReports()" class="border rounded px-2 py-1 text-xs font-bold text-slate-800">
+            </div>
+            <button onclick="exportMonthlyReportToCSV()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded shadow transition">
+              📊 ایکسل / CSV ڈاؤن لوڈ
+            </button>
+            <button onclick="window.print()" class="px-3 py-1.5 bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-bold rounded shadow transition">
+              🖨️ پرنٹ رپورٹ
+            </button>
+          </div>
+        </div>
+
+        <!-- Monthly Financial Metrics Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm border-t-4 border-cyan-600">
+            <div class="text-xs font-bold text-slate-500">ماہانہ کل گروس سیلز</div>
+            <div id="repMonthGrossSales" class="text-lg font-black text-cyan-900 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm border-t-4 border-emerald-600">
+            <div class="text-xs font-bold text-slate-500">کل نقد آمدن (Cash In)</div>
+            <div id="repMonthCashIn" class="text-lg font-black text-emerald-600 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm border-t-4 border-red-600">
+            <div class="text-xs font-bold text-slate-500">ماہانہ کل اخراجات</div>
+            <div id="repMonthExpenses" class="text-lg font-black text-red-600 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm border-t-4 border-amber-500">
+            <div class="text-xs font-bold text-slate-500">ماہانہ نیا ادھار دیا گیا</div>
+            <div id="repMonthUdhaarGiven" class="text-lg font-black text-amber-600 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm border-t-4 border-teal-600">
+            <div class="text-xs font-bold text-slate-500">ماہانہ ادھار وصولی</div>
+            <div id="repMonthUdhaarRecovered" class="text-lg font-black text-teal-600 mt-1">0 روپے</div>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border shadow-sm border-t-4 border-green-600">
+            <div class="text-xs font-bold text-slate-500">ماہانہ تخمینی خالص منافع</div>
+            <div id="repMonthNetProfit" class="text-lg font-black text-green-700 mt-1">0 روپے</div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Daily Sales Trend Chart -->
+          <div class="lg:col-span-2 bg-white p-4 rounded-xl border shadow-sm">
+            <h3 class="font-bold text-slate-800 text-sm mb-3">📈 اس مہینے میں روزانہ کی فروخت کا گراف (Daily Sales Trend)</h3>
+            <div class="h-64">
+              <canvas id="monthlySalesChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Category Breakdown Pie Chart -->
+          <div class="bg-white p-4 rounded-xl border shadow-sm">
+            <h3 class="font-bold text-slate-800 text-sm mb-3">🥧 آئٹمز کیٹیگری وائز فروخت (Sales by Category)</h3>
+            <div class="h-64">
+              <canvas id="categorySalesChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Detailed Sales List -->
+        <div class="bg-white rounded-xl border shadow-sm overflow-hidden">
+          <div class="p-3 bg-slate-50 border-b font-bold text-slate-800 text-sm">
+            تفصیلی ماہانہ سیلز انوائس لسٹ
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-xs font-bold text-slate-600 border-b">
+                  <th class="p-3">بل نمبر</th>
+                  <th class="p-3">تاریخ</th>
+                  <th class="p-3">کسٹمر کا نام</th>
+                  <th class="p-3">کل رقم</th>
+                  <th class="p-3">نقد وصولی</th>
+                  <th class="p-3">بقایا ادھار</th>
+                </tr>
+              </thead>
+              <tbody id="repSalesTbody" class="divide-y">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= 7. TAB: SETTINGS & BACKUP ================= -->
+      <section id="tab-settings" class="tab-content hidden space-y-4">
+        
+        <div class="bg-white p-4 rounded-xl border shadow-sm">
+          <h2 class="text-xl font-black text-slate-800 urdu-text">کمپنی سیٹنگز اور ڈیٹا بیک اپ</h2>
+          <p class="text-xs text-slate-500">اپنا دکان/فیکٹری کا نام، پتہ، رسید کی سیٹنگز اور ڈیٹا محفوظ کریں</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          
+          <!-- Company Info Form -->
+          <div class="bg-white p-5 rounded-xl border shadow-sm space-y-3">
+            <h3 class="font-black text-cyan-900 text-base border-b pb-2">کمپنی اور رسید کی معلومات:</h3>
+            
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">کمپنی / دکان کا نام (اردو):</label>
+              <input type="text" id="setCompanyNameUrdu" class="w-full border rounded-lg p-2 text-sm urdu-text font-bold">
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">Company Name (English):</label>
+              <input type="text" id="setCompanyNameEng" class="w-full border rounded-lg p-2 text-sm font-semibold" dir="ltr">
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">ٹیگ لائن / کام کی تفصیل:</label>
+              <input type="text" id="setTagline" class="w-full border rounded-lg p-2 text-sm">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">فون نمبرز:</label>
+                <input type="text" id="setPhone" class="w-full border rounded-lg p-2 text-sm" dir="ltr">
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-700 block mb-1">پتہ / لوکیشن:</label>
+                <input type="text" id="setAddress" class="w-full border rounded-lg p-2 text-sm">
+              </div>
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-slate-700 block mb-1">رسید کے نیچے نوٹ (Invoice Footer):</label>
+              <input type="text" id="setFooterNote" class="w-full border rounded-lg p-2 text-sm">
+            </div>
+
+            <button onclick="saveCompanySettings()" class="w-full py-2.5 bg-cyan-700 hover:bg-cyan-800 text-white rounded-lg font-bold text-sm shadow transition">
+              💾 سیٹنگز محفوظ کریں
+            </button>
+          </div>
+
+          <!-- Data Backup & Restore -->
+          <div class="bg-white p-5 rounded-xl border shadow-sm space-y-4">
+            <h3 class="font-black text-cyan-900 text-base border-b pb-2">ڈیٹا کی حفاظت اور بیک اپ (100% محفوظ):</h3>
+            
+            <div class="p-4 bg-cyan-50 border border-cyan-200 rounded-lg text-xs text-cyan-900 space-y-1">
+              <p class="font-bold">🔒 تمام ڈیٹا آپ کے کمپیوٹر میں محفوظ رہتا ہے!</p>
+              <p>ہر ہفتے یا مہینے کے اختتام پر بیک اپ فائل ڈاؤن لوڈ کر کے اپنے پاس یو ایس بی یا گوگل ڈرائیو پر محفوظ کر لیں۔</p>
+            </div>
+
+            <div>
+              <button onclick="downloadFullBackup()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-black text-sm shadow flex items-center justify-center gap-2 transition">
+                <span>📥 مکمل ڈیٹا کا بیک اپ ڈاؤن لوڈ کریں (JSON Backup)</span>
+              </button>
+            </div>
+
+            <div class="border-t pt-3">
+              <label class="text-xs font-bold text-slate-700 block mb-2">سابقہ بیک اپ فائل سے ڈیٹا بحال کریں (Restore):</label>
+              <input type="file" accept=".json" onchange="triggerImportBackup(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-50 file:text-cyan-700 hover:file:bg-cyan-100">
+            </div>
+
+            <div class="border-t pt-4">
+              <button onclick="resetToSampleDemoData()" class="w-full py-2 bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-700 border border-slate-300 rounded-lg text-xs font-bold transition">
+                🔄 ڈیمو ڈیٹا دوبارہ لوڈ کریں (Reset Sample Data)
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ================= PRINT INVOICE MODAL ================= -->
+  <div id="modalInvoice" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden border">
+      <div class="p-4 bg-cyan-800 text-white flex justify-between items-center no-print">
+        <h3 class="font-black text-lg">🖨️ بل رسید اور پرنٹ</h3>
+        <div class="flex gap-2">
+          <button id="btnShareWhatsApp" class="px-3 py-1 bg-green-500 hover:bg-green-600 text-white rounded-lg text-xs font-bold shadow flex items-center gap-1">
+            <span>💬 واٹس ایپ بھیجیں</span>
+          </button>
+          <button onclick="triggerPrint()" class="px-3 py-1 bg-white text-cyan-900 hover:bg-slate-100 rounded-lg text-xs font-bold shadow flex items-center gap-1">
+            <span>🖨️ پرنٹ نکالیں</span>
+          </button>
+          <button onclick="closeAllModals()" class="p-1 hover:bg-cyan-700 rounded-full text-lg">✕</button>
+        </div>
+      </div>
+
+      <!-- Printable Area -->
+      <div id="printableArea" class="p-4 max-h-[80vh] overflow-y-auto">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADD CUSTOMER MODAL ================= -->
+  <div id="modalAddCustomer" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full shadow-2xl p-5 border">
+      <div class="flex justify-between items-center border-b pb-2 mb-4">
+        <h3 class="font-black text-slate-800 text-lg">نیا گاہک / کسٹمر درج کریں</h3>
+        <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">گاہک کا نام:*</label>
+          <input type="text" id="newCustName" placeholder="مثال: رانا طارق صاحب / سجاد بلڈرز" class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-cyan-600 focus:outline-none">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">فون نمبر:</label>
+          <input type="text" id="newCustPhone" placeholder="0300-1234567" class="w-full border rounded-lg p-2" dir="ltr">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">پتہ / لوکیشن:</label>
+          <input type="text" id="newCustAddress" placeholder="ماڈل ٹاؤن، لاہور" class="w-full border rounded-lg p-2">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">سابقہ ادھار رقم (اگر پہلے سے کوئی بقایا ہو):</label>
+          <input type="number" id="newCustPrevBal" value="0" class="w-full border rounded-lg p-2 font-bold text-red-600">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">اضافی نوٹ:</label>
+          <input type="text" id="newCustNotes" placeholder="ٹھیکیدار / فیکٹری پروجیکٹ" class="w-full border rounded-lg p-2 text-xs">
+        </div>
+        <div class="flex gap-2 pt-2 border-t mt-4">
+          <button onclick="closeAllModals()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold">منسوخ</button>
+          <button onclick="submitNewCustomer()" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold">محفوظ کریں</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADD PRODUCT MODAL ================= -->
+  <div id="modalAddProduct" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full shadow-2xl p-5 border">
+      <div class="flex justify-between items-center border-b pb-2 mb-4">
+        <h3 class="font-black text-slate-800 text-lg">نیا آئٹم / مال اسٹاک میں شامل کریں</h3>
+        <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">پراڈکٹ کا نام و سائز:*</label>
+          <input type="text" id="newItemName" placeholder="مثال: فینسی مین گیٹ 16 گیج / جستی جالی 14 گیج" class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-cyan-600 focus:outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">کیٹیگری:</label>
+            <select id="newItemCategory" class="w-full border rounded-lg p-2 text-xs bg-white">
+              <option value="گیٹس (Gates)">گیٹس (Gates)</option>
+              <option value="جالیاں (Wire Mesh)">جالیاں (Wire Mesh)</option>
+              <option value="تار و خاردار تار">تار و خاردار تار</option>
+              <option value="گرلز (Grills)">گرلز (Grills)</option>
+              <option value="پائپ و اینگل آئرن">پائپ و اینگل آئرن</option>
+              <option value="دیگر متفرق">دیگر متفرق</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">پیمائش کی اکائی (Unit):</label>
+            <select id="newItemUnit" class="w-full border rounded-lg p-2 text-xs bg-white">
+              <option value="اسکوائر فٹ (Sq.Ft)">اسکوائر فٹ (Sq.Ft)</option>
+              <option value="رول (50 فٹ)">رول (50 فٹ)</option>
+              <option value="رول (100 فٹ)">رول (100 فٹ)</option>
+              <option value="بنڈل (25 کلو)">بنڈل (25 کلو)</option>
+              <option value="لینتھ (20 فٹ)">لینتھ (20 فٹ)</option>
+              <option value="کلوگرام (Kg)">کلوگرام (Kg)</option>
+              <option value="عدد / پیس">عدد / پیس</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">لاگت خرید (Cost):</label>
+            <input type="number" id="newItemCost" placeholder="0" class="w-full border rounded-lg p-2">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-cyan-800 block mb-1">فروخت ریٹ (Sale Price):*</label>
+            <input type="number" id="newItemPrice" placeholder="0" class="w-full border rounded-lg p-2 font-bold text-cyan-800">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">موجودہ اسٹاک مقدار:</label>
+            <input type="number" id="newItemStock" placeholder="0" class="w-full border rounded-lg p-2">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">کم اسٹاک الرٹ لمٹ:</label>
+            <input type="number" id="newItemMinStock" value="10" class="w-full border rounded-lg p-2">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">تفصیل / میٹریل کوالٹی:</label>
+          <input type="text" id="newItemDesc" placeholder="مثال: ہیوی پائپ اور 16 گیج جستی چادر" class="w-full border rounded-lg p-2 text-xs">
+        </div>
+        <div class="flex gap-2 pt-2 border-t mt-4">
+          <button onclick="closeAllModals()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold">منسوخ</button>
+          <button onclick="submitNewProduct()" class="flex-1 py-2 bg-cyan-700 hover:bg-cyan-800 text-white rounded-lg font-bold">اسٹاک میں شامل کریں</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STOCK IN / PURCHASE MODAL ================= -->
+  <div id="modalStockIn" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full shadow-2xl p-5 border">
+      <div class="flex justify-between items-center border-b pb-2 mb-3">
+        <h3 class="font-black text-slate-800 text-base">براہ راست نیا مال داخل کریں</h3>
+        <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <input type="hidden" id="stockInItemId">
+      <div class="space-y-3 text-sm">
+        <div>
+          <div class="text-xs text-slate-500 font-bold">آئٹم کا نام:</div>
+          <div id="stockInItemName" class="font-black text-cyan-900 text-base"></div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500 font-bold">موجودہ اسٹاک:</div>
+          <div id="stockInCurrent" class="font-bold text-slate-700"></div>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">کتنی مزید مقدار آئی؟:*</label>
+          <input type="number" id="stockInQty" placeholder="مثال: 50" class="w-full border rounded-lg p-2 text-base font-bold text-emerald-600 focus:ring-2 focus:ring-cyan-600">
+        </div>
+        <div class="flex gap-2 pt-2 border-t mt-4">
+          <button onclick="closeAllModals()" class="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg font-bold">منسوخ</button>
+          <button onclick="submitStockIn()" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold">اسٹاک اپڈیٹ کریں</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADD EXPENSE MODAL ================= -->
+  <div id="modalAddExpense" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full shadow-2xl p-5 border">
+      <div class="flex justify-between items-center border-b pb-2 mb-4">
+        <h3 class="font-black text-slate-800 text-lg">روزانہ کا خرچہ درج کریں</h3>
+        <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">اخراجات کی قسم (Category):*</label>
+          <select id="expCategory" class="w-full border rounded-lg p-2 bg-white font-semibold">
+            <option value="خام مال کی خریداری (Raw Material)">خام مال کی خریداری (لوہا، چادر، تار)</option>
+            <option value="ویلڈنگ اور کاریگر مزدوری (Labor & Welding)">ویلڈنگ اور کاریگر مزدوری</option>
+            <option value="ٹرانسپورٹ و کرایہ گاڑی (Transport & Freight)">ٹرانسپورٹ و کرایہ گاڑی</option>
+            <option value="دکان و فیکٹری اخراجات (Shop & Utilities)">دکان/فیکٹری کرایہ و بجلی بل</option>
+            <option value="کھانے پینے و متفرق (Tea & Misc)">کھانے پینے، چائے و متفرق خرچ</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">خرچ کی تفصیل:*</label>
+          <input type="text" id="expTitle" placeholder="مثال: ویلڈر فیاض ہفتہ وار مزدوری" class="w-full border rounded-lg p-2">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs font-bold text-red-700 block mb-1">خرچ رقم (روپے):*</label>
+            <input type="number" id="expAmount" placeholder="0" class="w-full border rounded-lg p-2 font-bold text-red-600">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700 block mb-1">تاریخ:</label>
+            <input type="date" id="expenseDate" class="w-full border rounded-lg p-2 text-xs">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">ادائیگی کس کو کی گئی (Paid To):</label>
+          <input type="text" id="expPaidTo" placeholder="مثال: اتفاق اسٹیل ملز / استاد فیاض" class="w-full border rounded-lg p-2 text-xs">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">اضافی نوٹ:</label>
+          <input type="text" id="expNotes" placeholder="کوئی اضافی تفصیل" class="w-full border rounded-lg p-2 text-xs">
+        </div>
+        <div class="flex gap-2 pt-2 border-t mt-4">
+          <button onclick="closeAllModals()" class="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg font-bold">منسوخ</button>
+          <button onclick="submitNewExpense()" class="flex-1 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold">خرچ درج کریں</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RECEIVE UDHAAR MODAL ================= -->
+  <div id="modalReceiveUdhaar" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full shadow-2xl p-5 border">
+      <div class="flex justify-between items-center border-b pb-2 mb-4">
+        <h3 class="font-black text-slate-800 text-lg">ادھار رقم وصولی کا اندراج</h3>
+        <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+      </div>
+      <input type="hidden" id="recUdhaarCustId">
+      <div class="space-y-3 text-sm">
+        <div class="bg-amber-50 p-3 rounded-lg border border-amber-200">
+          <div class="text-xs text-amber-800 font-bold">کسٹمر کا نام:</div>
+          <div id="recUdhaarCustName" class="text-base font-black text-slate-800"></div>
+          <div class="text-xs text-red-600 font-bold mt-1">موجودہ بقایا ادھار: <span id="recUdhaarCurrentBal"></span></div>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-emerald-800 block mb-1">وصول شدہ رقم (روپے):*</label>
+          <input type="number" id="recUdhaarAmount" placeholder="0" class="w-full border rounded-lg p-2.5 text-lg font-extrabold text-emerald-600 focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">وصولی کی تاریخ:</label>
+          <input type="date" id="recUdhaarDate" class="w-full border rounded-lg p-2 text-xs">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 block mb-1">تفصیل / چیک نمبر یا نقد:</label>
+          <input type="text" id="recUdhaarNotes" class="w-full border rounded-lg p-2 text-xs">
+        </div>
+        <div class="flex gap-2 pt-2 border-t mt-4">
+          <button onclick="closeAllModals()" class="flex-1 py-2 bg-slate-100 text-slate-700 rounded-lg font-bold">منسوخ</button>
+          <button onclick="submitReceiveUdhaar()" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold">وصولی درج کریں</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CUSTOMER LEDGER MODAL ================= -->
+  <div id="modalCustomerLedger" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border overflow-hidden">
+      <div class="p-4 bg-cyan-900 text-white flex justify-between items-center">
+        <h3 class="font-black text-lg">📋 کسٹمر مکمل کھاتہ اسٹیٹمنٹ</h3>
+        <button onclick="closeAllModals()" class="p-1 hover:bg-cyan-800 rounded-full text-lg">✕</button>
+      </div>
+      <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+        <!-- Customer Info Banner -->
+        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border">
+          <div>
+            <div id="ledgerCustName" class="text-xl font-black text-slate-800 urdu-text leading-tight"></div>
+            <div class="text-xs text-slate-500">فون: <span id="ledgerCustPhone" dir="ltr"></span> | پتہ: <span id="ledgerCustAddress"></span></div>
+          </div>
+          <div class="text-left">
+            <div class="text-xs text-slate-500 font-bold">کل بقایا واجب الادا رقم:</div>
+            <div id="ledgerCustCurrentBal" class="text-2xl font-black text-red-600">0 روپے</div>
+          </div>
+        </div>
+
+        <!-- Ledger Statement Table -->
+        <div class="border rounded-xl overflow-hidden">
+          <table class="w-full text-right border-collapse text-xs">
+            <thead class="bg-slate-100 font-bold text-slate-700 border-b">
+              <tr>
+                <th class="p-3">تاریخ</th>
+                <th class="p-3">انوائس / ٹرانزیکشن</th>
+                <th class="p-3">تفصیل</th>
+                <th class="p-3">کل مال قیمت</th>
+                <th class="p-3">وصول رقم</th>
+                <th class="p-3">کھاتے میں اثر</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTbody" class="divide-y">
+              <!-- Injected via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Files -->
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
