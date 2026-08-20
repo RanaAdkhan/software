@@ -1399,7 +1399,7 @@ function exportMonthlyReportToCSV() {
   const encodedUri = encodeURI(csvContent);
   const link = document.createElement('a');
   link.setAttribute('href', encodedUri);
-  link.setAttribute('download', `Ahmad_Gate_Shop_Report_${selectedMonth}.csv`);
+  link.setAttribute('download', `Ahmad_Workshop_Report_${selectedMonth}.csv`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -1440,7 +1440,7 @@ function downloadFullBackup() {
   const downloadAnchor = document.createElement('a');
   const dateStr = new Date().toISOString().split('T')[0];
   downloadAnchor.setAttribute('href', dataStr);
-  downloadAnchor.setAttribute('download', `Ahmad_Gate_Shop_Backup_${dateStr}.json`);
+  downloadAnchor.setAttribute('download', `Ahmad_Workshop_Backup_${dateStr}.json`);
   document.body.appendChild(downloadAnchor);
   downloadAnchor.click();
   downloadAnchor.remove();

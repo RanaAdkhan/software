@@ -141,15 +141,15 @@
       <section id="tab-dashboard" class="tab-content space-y-6">
         
         <!-- Top Sub-Navigation Tabs (Matching Screenshot) -->
-        <div class="bg-white rounded-xl p-2 shadow-sm border flex flex-wrap gap-2 items-center justify-between">
-          <div class="flex gap-2">
-            <button onclick="switchTab('dashboard')" class="px-4 py-1.5 bg-cyan-700 text-white rounded-lg text-sm font-bold shadow">مین (Main)</button>
-            <button onclick="switchTab('cashbook')" class="px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-sm font-semibold">روزانہ آمدن و کیش بک</button>
-            <button onclick="openStockInModal('ITEM-104')" class="px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-sm font-semibold">براہ راست مال آمد</button>
-            <button onclick="switchTab('reports')" class="px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-sm font-semibold">ماہانہ رپورٹس</button>
-            <button onclick="switchTab('stock')" class="px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-sm font-semibold">آئٹمز لسٹ</button>
+        <div class="bg-white rounded-xl p-2 shadow-sm border flex flex-col sm:flex-row gap-2 items-stretch sm:items-center justify-between">
+          <div class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0">
+            <button onclick="switchTab('dashboard')" class="px-3.5 sm:px-4 py-1.5 bg-cyan-700 text-white rounded-lg text-xs sm:text-sm font-bold shadow flex-shrink-0">مین (Main)</button>
+            <button onclick="switchTab('cashbook')" class="px-3.5 sm:px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-xs sm:text-sm font-semibold flex-shrink-0">روزانہ آمدن و کیش بک</button>
+            <button onclick="openStockInModal('ITEM-104')" class="px-3.5 sm:px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-xs sm:text-sm font-semibold flex-shrink-0">براہ راست مال آمد</button>
+            <button onclick="switchTab('reports')" class="px-3.5 sm:px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-xs sm:text-sm font-semibold flex-shrink-0">ماہانہ رپورٹس</button>
+            <button onclick="switchTab('stock')" class="px-3.5 sm:px-4 py-1.5 bg-cyan-100 text-cyan-800 hover:bg-cyan-200 rounded-lg text-xs sm:text-sm font-semibold flex-shrink-0">آئٹمز لسٹ</button>
           </div>
-          <div class="text-xs text-slate-500 font-bold px-2">
+          <div class="text-[11px] sm:text-xs text-slate-500 font-bold px-1 hidden sm:block">
             کمپنی مینجمنٹ ڈیش بورڈ
           </div>
         </div>
@@ -829,33 +829,33 @@
   </div>
 
   <!-- ================= PRINT INVOICE MODAL ================= -->
-  <div id="modalInvoice" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden border">
-      <div class="p-4 bg-cyan-800 text-white flex justify-between items-center no-print">
-        <h3 class="font-black text-lg">🖨️ بل رسید اور پرنٹ</h3>
-        <div class="flex gap-2">
-          <button id="btnShareWhatsApp" class="px-3 py-1 bg-green-500 hover:bg-green-600 text-white rounded-lg text-xs font-bold shadow flex items-center gap-1">
-            <span>💬 واٹس ایپ بھیجیں</span>
+  <div id="modalInvoice" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-xl sm:rounded-2xl max-w-3xl w-full mx-auto shadow-2xl overflow-hidden border max-h-[94vh] flex flex-col">
+      <div class="p-3 sm:p-4 bg-cyan-800 text-white flex justify-between items-center no-print flex-shrink-0">
+        <h3 class="font-black text-base sm:text-lg">🖨️ بل رسید اور پرنٹ</h3>
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="btnShareWhatsApp" class="px-2.5 sm:px-3 py-1 bg-green-500 hover:bg-green-600 text-white rounded-lg text-xs font-bold shadow flex items-center gap-1">
+            <span>💬 واٹس ایپ</span>
           </button>
-          <button onclick="triggerPrint()" class="px-3 py-1 bg-white text-cyan-900 hover:bg-slate-100 rounded-lg text-xs font-bold shadow flex items-center gap-1">
-            <span>🖨️ پرنٹ نکالیں</span>
+          <button onclick="triggerPrint()" class="px-2.5 sm:px-3 py-1 bg-white text-cyan-900 hover:bg-slate-100 rounded-lg text-xs font-bold shadow flex items-center gap-1">
+            <span>🖨️ پرنٹ</span>
           </button>
-          <button onclick="closeAllModals()" class="p-1 hover:bg-cyan-700 rounded-full text-lg">✕</button>
+          <button onclick="closeAllModals()" class="p-1 hover:bg-cyan-700 rounded-full text-base sm:text-lg">✕</button>
         </div>
       </div>
 
       <!-- Printable Area -->
-      <div id="printableArea" class="p-4 max-h-[80vh] overflow-y-auto">
+      <div id="printableArea" class="p-3 sm:p-4 overflow-y-auto flex-1">
         <!-- Injected via JavaScript -->
       </div>
     </div>
   </div>
 
   <!-- ================= ADD CUSTOMER MODAL ================= -->
-  <div id="modalAddCustomer" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-md w-full shadow-2xl p-5 border">
-      <div class="flex justify-between items-center border-b pb-2 mb-4">
-        <h3 class="font-black text-slate-800 text-lg">نیا گاہک / کسٹمر درج کریں</h3>
+  <div id="modalAddCustomer" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-xl max-w-md w-full mx-auto shadow-2xl p-4 sm:p-5 border max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2 mb-3">
+        <h3 class="font-black text-slate-800 text-base sm:text-lg">نیا گاہک / کسٹمر درج کریں</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
       </div>
       <div class="space-y-3 text-sm">
@@ -869,7 +869,7 @@
         </div>
         <div>
           <label class="text-xs font-bold text-slate-700 block mb-1">پتہ / لوکیشن:</label>
-          <input type="text" id="newCustAddress" placeholder="ماڈل ٹاؤن، لاہور" class="w-full border rounded-lg p-2">
+          <input type="text" id="newCustAddress" placeholder="کہروڑپکا، لودھراں" class="w-full border rounded-lg p-2">
         </div>
         <div>
           <label class="text-xs font-bold text-slate-700 block mb-1">سابقہ ادھار رقم (اگر پہلے سے کوئی بقایا ہو):</label>
@@ -888,10 +888,10 @@
   </div>
 
   <!-- ================= ADD PRODUCT MODAL ================= -->
-  <div id="modalAddProduct" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-md w-full shadow-2xl p-5 border">
-      <div class="flex justify-between items-center border-b pb-2 mb-4">
-        <h3 class="font-black text-slate-800 text-lg">نیا آئٹم / مال اسٹاک میں شامل کریں</h3>
+  <div id="modalAddProduct" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-xl max-w-md w-full mx-auto shadow-2xl p-4 sm:p-5 border max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2 mb-3">
+        <h3 class="font-black text-slate-800 text-base sm:text-lg">نیا آئٹم / مال اسٹاک میں شامل کریں</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
       </div>
       <div class="space-y-3 text-sm">
@@ -899,7 +899,7 @@
           <label class="text-xs font-bold text-slate-700 block mb-1">پراڈکٹ کا نام و سائز:*</label>
           <input type="text" id="newItemName" placeholder="مثال: فینسی مین گیٹ 16 گیج / جستی جالی 14 گیج" class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-cyan-600 focus:outline-none">
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
             <label class="text-xs font-bold text-slate-700 block mb-1">کیٹیگری:</label>
             <select id="newItemCategory" class="w-full border rounded-lg p-2 text-xs bg-white">
@@ -957,8 +957,8 @@
   </div>
 
   <!-- ================= STOCK IN / PURCHASE MODAL ================= -->
-  <div id="modalStockIn" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-sm w-full shadow-2xl p-5 border">
+  <div id="modalStockIn" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full mx-auto shadow-2xl p-4 sm:p-5 border max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-2 mb-3">
         <h3 class="font-black text-slate-800 text-base">براہ راست نیا مال داخل کریں</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700">✕</button>
@@ -986,10 +986,10 @@
   </div>
 
   <!-- ================= ADD EXPENSE MODAL ================= -->
-  <div id="modalAddExpense" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-md w-full shadow-2xl p-5 border">
-      <div class="flex justify-between items-center border-b pb-2 mb-4">
-        <h3 class="font-black text-slate-800 text-lg">روزانہ کا خرچہ درج کریں</h3>
+  <div id="modalAddExpense" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-xl max-w-md w-full mx-auto shadow-2xl p-4 sm:p-5 border max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2 mb-3">
+        <h3 class="font-black text-slate-800 text-base sm:text-lg">روزانہ کا خرچہ درج کریں</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
       </div>
       <div class="space-y-3 text-sm">
@@ -1034,10 +1034,10 @@
   </div>
 
   <!-- ================= RECEIVE UDHAAR MODAL ================= -->
-  <div id="modalReceiveUdhaar" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-xl max-w-md w-full shadow-2xl p-5 border">
-      <div class="flex justify-between items-center border-b pb-2 mb-4">
-        <h3 class="font-black text-slate-800 text-lg">ادھار رقم وصولی کا اندراج</h3>
+  <div id="modalReceiveUdhaar" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-xl max-w-md w-full mx-auto shadow-2xl p-4 sm:p-5 border max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-2 mb-3">
+        <h3 class="font-black text-slate-800 text-base sm:text-lg">ادھار رقم وصولی کا اندراج</h3>
         <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
       </div>
       <input type="hidden" id="recUdhaarCustId">
@@ -1068,36 +1068,36 @@
   </div>
 
   <!-- ================= CUSTOMER LEDGER MODAL ================= -->
-  <div id="modalCustomerLedger" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border overflow-hidden">
-      <div class="p-4 bg-cyan-900 text-white flex justify-between items-center">
-        <h3 class="font-black text-lg">📋 کسٹمر مکمل کھاتہ اسٹیٹمنٹ</h3>
+  <div id="modalCustomerLedger" class="modal hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-xl sm:rounded-2xl max-w-4xl w-full mx-auto shadow-2xl border overflow-hidden max-h-[94vh] flex flex-col">
+      <div class="p-3 sm:p-4 bg-cyan-900 text-white flex justify-between items-center flex-shrink-0">
+        <h3 class="font-black text-base sm:text-lg">📋 کسٹمر مکمل کھاتہ اسٹیٹمنٹ</h3>
         <button onclick="closeAllModals()" class="p-1 hover:bg-cyan-800 rounded-full text-lg">✕</button>
       </div>
-      <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+      <div class="p-3 sm:p-5 space-y-3 sm:space-y-4 overflow-y-auto flex-1">
         <!-- Customer Info Banner -->
-        <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-50 p-3 rounded-xl border gap-2">
           <div>
-            <div id="ledgerCustName" class="text-xl font-black text-slate-800 urdu-text leading-tight"></div>
+            <div id="ledgerCustName" class="text-lg sm:text-xl font-black text-slate-800 urdu-text leading-tight"></div>
             <div class="text-xs text-slate-500">فون: <span id="ledgerCustPhone" dir="ltr"></span> | پتہ: <span id="ledgerCustAddress"></span></div>
           </div>
-          <div class="text-left">
+          <div class="text-right sm:text-left">
             <div class="text-xs text-slate-500 font-bold">کل بقایا واجب الادا رقم:</div>
-            <div id="ledgerCustCurrentBal" class="text-2xl font-black text-red-600">0 روپے</div>
+            <div id="ledgerCustCurrentBal" class="text-xl sm:text-2xl font-black text-red-600">0 روپے</div>
           </div>
         </div>
 
         <!-- Ledger Statement Table -->
-        <div class="border rounded-xl overflow-hidden">
-          <table class="w-full text-right border-collapse text-xs">
+        <div class="border rounded-xl overflow-x-auto">
+          <table class="w-full text-right border-collapse text-xs whitespace-nowrap sm:whitespace-normal">
             <thead class="bg-slate-100 font-bold text-slate-700 border-b">
               <tr>
-                <th class="p-3">تاریخ</th>
-                <th class="p-3">انوائس / ٹرانزیکشن</th>
-                <th class="p-3">تفصیل</th>
-                <th class="p-3">کل مال قیمت</th>
-                <th class="p-3">وصول رقم</th>
-                <th class="p-3">کھاتے میں اثر</th>
+                <th class="p-2.5 sm:p-3">تاریخ</th>
+                <th class="p-2.5 sm:p-3">انوائس / ٹرانزیکشن</th>
+                <th class="p-2.5 sm:p-3">تفصیل</th>
+                <th class="p-2.5 sm:p-3">کل مال قیمت</th>
+                <th class="p-2.5 sm:p-3">وصول رقم</th>
+                <th class="p-2.5 sm:p-3">کھاتے میں اثر</th>
               </tr>
             </thead>
             <tbody id="ledgerTbody" class="divide-y">
