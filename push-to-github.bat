@@ -1,7 +1,8 @@
 @echo off
-title Push to GitHub and Deploy Live
+title Push Ahmad Gate Shop to GitHub and Deploy Live
 echo ========================================================
-echo   Dar-ul-Taqwa Software - GitHub Push & Live Deploy
+echo   Ahmad Gate Shop - GitHub Push & Live Deploy
+echo   احمد گیٹ شاپ - لائیو گٹ ہب ڈپلائی
 echo ========================================================
 echo.
 echo Remote Repository: https://github.com/RanaAdkhan/software.git
@@ -26,7 +27,7 @@ if %ERRORLEVEL% EQU 0 (
 ) else (
     echo.
     echo ========================================================
-    echo  [NOTICE] Agar login ka popup aya hai to GitHub sign in karein.
+    echo  [NOTICE] Agar browser me login ka popup aye to GitHub sign in / authorize karein.
     echo ========================================================
 )
 

@@ -1,9 +1,38 @@
-/* Google Fonts for Urdu & English */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* ========================================================
+   Ahmad Gate Shop - Stylesheet & Typography
+   Primary Urdu Font: Jameel Noori Nastaleeq (جمیل نوری نستعلیق)
+   ======================================================== */
+
+/* Jameel Noori Nastaleeq Web & Local Font Declaration */
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Jameel Noori Nastaleeq'),
+       local('Jameel Noori Nastaleeq Kasheeda'),
+       local('Urdu Typesetting'),
+       local('Nafees Nastaleeq'),
+       url('https://cdn.jsdelivr.net/gh/urdu-fonts/jameel-noori-nastaleeq/JameelNooriNastaleeq.woff2') format('woff2'),
+       url('https://raw.githubusercontent.com/urdu-fonts/jameel-noori-nastaleeq/master/JameelNooriNastaleeq.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq Kasheeda';
+  font-style: normal;
+  font-weight: normal;
+  src: local('Jameel Noori Nastaleeq Kasheeda'),
+       local('Jameel Noori Nastaleeq'),
+       url('https://cdn.jsdelivr.net/gh/fontiran/jameel-noori-nastaleeq/JameelNooriNastaleeqKasheeda.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* Fallback Google Fonts for Urdu & English */
+@import url('https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --font-urdu: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', Tahoma, sans-serif;
-  --font-arabic-sans: 'Noto Sans Arabic', Tahoma, sans-serif;
+  --font-urdu: 'Jameel Noori Nastaleeq', 'Jameel Noori Nastaleeq Kasheeda', 'Noto Nastaliq Urdu', 'Gulzar', 'Urdu Typesetting', Tahoma, sans-serif;
+  --font-arabic-sans: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, sans-serif;
   --font-english: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --primary-teal: #0e7490;
   --primary-blue: #2563eb;
@@ -20,21 +49,26 @@
 }
 
 body {
-  font-family: var(--font-arabic-sans);
+  font-family: var(--font-urdu);
   background-color: #f1f5f9;
   color: #1e293b;
   overflow-x: hidden;
   direction: rtl;
+  font-size: 15px;
+  line-height: 1.8;
 }
 
-/* Urdu Nastaliq styling for Urdu text */
-.urdu-text, .urdu-font {
+/* Urdu Nastaliq styling for all Urdu text */
+.urdu-text, .urdu-font, h1, h2, h3, h4, h5, h6, nav, button, select, input, table {
   font-family: var(--font-urdu);
-  line-height: 2.2;
+}
+
+.urdu-text {
+  line-height: 2.1;
 }
 
 .arabic-sans {
-  font-family: var(--font-arabic-sans);
+  font-family: var(--font-urdu);
 }
 
 .english-font {
@@ -59,7 +93,7 @@ body {
 
 /* Top Header */
 .top-navbar {
-  background: linear-gradient(135deg, #4489a2 0%, #367389 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #0e7490 100%);
   color: #ffffff;
 }
 
@@ -100,6 +134,7 @@ body {
     padding: 10px;
     background: white;
     color: black;
+    font-family: var(--font-urdu);
   }
   .no-print {
     display: none !important;
@@ -109,10 +144,11 @@ body {
 /* Thermal 80mm Print Layout */
 .thermal-receipt {
   width: 78mm;
-  font-size: 12px;
+  font-size: 13px;
   margin: 0 auto;
   padding: 8px;
   background: white;
+  font-family: var(--font-urdu);
 }
 
 /* Badge styles */

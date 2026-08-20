@@ -1,10 +1,10 @@
 @echo off
-title Dar-ul-Taqwa Gate and Wire Mesh Management Software
+title Ahmad Gate Shop Management Software
 echo ========================================================
-echo   Dar-ul-Taqwa Gate & Wire Mesh Works POS & Accounting
-echo   دار التقوی گیٹ اینڈ جالی انڈسٹری - مینجمنٹ سوفٹ ویئر
+echo   Ahmad Gate Shop - POS, Udhaar Khata & Accounting
+echo   احمد گیٹ شاپ - مینجمنٹ و اکاؤنٹنگ سوفٹ ویئر
 echo ========================================================
 echo.
-echo Launching Software in Google Chrome / Browser...
-start "" "d:\my new Apps\Software\index.html"
+echo Launching Software in Google Chrome / Default Browser...
+start "" "%~dp0index.html"
 exit

@@ -1,5 +1,6 @@
 /**
- * Main Application Logic for Gate & Wire Mesh Industry POS & Analytics
+ * Main Application Logic for Ahmad Gate Shop (احمد گیٹ شاپ)
+ * POS, Udhaar Khata, Cashbook, Stock & Financial Analytics
  */
 
 // State
@@ -32,9 +33,9 @@ function initUI() {
   const settings = window.posDB.getSettings();
   document.querySelectorAll('.company-name-urdu').forEach(el => el.innerText = settings.companyNameUrdu);
   document.querySelectorAll('.company-name-eng').forEach(el => el.innerText = settings.companyNameEng);
-  document.querySelectorAll('.company-phone').forEach(el => el.innerText = settings.phone);
-  document.querySelectorAll('.company-address').forEach(el => el.innerText = settings.address);
-  document.querySelectorAll('.company-tagline').forEach(el => el.innerText = settings.tagline);
+  document.querySelectorAll('.company-phone').forEach(el => el.innerText = settings.phone || '');
+  document.querySelectorAll('.company-address').forEach(el => el.innerText = settings.address || '');
+  document.querySelectorAll('.company-tagline').forEach(el => el.innerText = settings.tagline || '');
   
   // Set default dates to today
   const today = new Date().toISOString().split('T')[0];
@@ -168,11 +169,18 @@ function renderDashboard() {
   const lowStockItems = items.filter(i => Number(i.stock) <= Number(i.minStock));
   setElementText('dashLowStockCount', lowStockItems.length);
 
-  // Recent Sales Table (Last 5)
+  // Recent Sales Table (Last 6)
   const recentSalesTbody = document.getElementById('dashRecentSalesTbody');
   if (recentSalesTbody) {
     if (sales.length === 0) {
-      recentSalesTbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">کوئی سیلز موجود نہیں</td></tr>`;
+      recentSalesTbody.innerHTML = `
+        <tr>
+          <td colspan="7" class="p-8 text-center text-slate-400">
+            <div class="text-3xl mb-1">📝</div>
+            <p class="font-bold text-slate-600">ابھی تک کوئی سیلز کا اندراج نہیں ہوا</p>
+            <p class="text-xs text-slate-400 mt-1">اوپر "+ نیا بل (POS)" پر کلک کر کے پہلا بل بنائیں</p>
+          </td>
+        </tr>`;
     } else {
       recentSalesTbody.innerHTML = sales.slice(0, 6).map(s => {
         let paymentBadge = `<span class="px-2 py-0.5 rounded text-xs badge-cash">مکمل نقد</span>`;
@@ -215,10 +223,18 @@ function populateCustomerDropdown() {
   const select = document.getElementById('saleCustomerSelect');
   if (!select) return;
 
-  select.innerHTML = customers.map(c => {
-    const balText = Number(c.previousBalance) > 0 ? ` (سابقہ بقایا: ${formatNumber(c.previousBalance)} روپے)` : '';
-    return `<option value="${c.id}">${c.name} - ${c.phone}${balText}</option>`;
-  }).join('');
+  if (customers.length === 0) {
+    select.innerHTML = `
+      <option value="CUST-WALKIN">عام گاہک (نقد خریدار)</option>
+    `;
+  } else {
+    select.innerHTML = `
+      <option value="CUST-WALKIN">عام گاہک (نقد خریدار)</option>
+      ` + customers.map(c => {
+      const balText = Number(c.previousBalance) > 0 ? ` (سابقہ بقایا: ${formatNumber(c.previousBalance)} روپے)` : '';
+      return `<option value="${c.id}">${c.name} - ${c.phone}${balText}</option>`;
+    }).join('');
+  }
 
   select.addEventListener('change', updateCustomerInfoInPOS);
   updateCustomerInfoInPOS();
@@ -227,9 +243,16 @@ function populateCustomerDropdown() {
 function updateCustomerInfoInPOS() {
   const custId = document.getElementById('saleCustomerSelect')?.value;
   const customers = window.posDB.getCustomers();
-  const cust = customers.find(c => c.id === custId);
   const infoEl = document.getElementById('posCustomerPrevBalInfo');
-  if (infoEl && cust) {
+  if (!infoEl) return;
+
+  if (!custId || custId === 'CUST-WALKIN') {
+    infoEl.innerHTML = `<span class="text-slate-500 font-medium">✓ واک اِن کاؤنٹر کسٹمر (نقد بل)</span>`;
+    return;
+  }
+
+  const cust = customers.find(c => c.id === custId);
+  if (cust) {
     if (Number(cust.previousBalance) > 0) {
       infoEl.innerHTML = `<span class="text-red-600 font-bold">⚠️ اس گاہک کا سابقہ بقایا ادھار: ${formatNumber(cust.previousBalance)} روپے</span>`;
     } else {
@@ -260,14 +283,23 @@ function renderPOSItemsGrid() {
   let items = window.posDB.getItems();
 
   if (activePosCategory !== 'ALL') {
-    items = items.filter(i => i.category.includes(activePosCategory));
+    items = items.filter(i => (i.category || '').includes(activePosCategory));
   }
   if (search.trim()) {
     items = items.filter(i => i.name.toLowerCase().includes(search) || (i.description && i.description.toLowerCase().includes(search)));
   }
 
   if (items.length === 0) {
-    grid.innerHTML = `<div class="col-span-full p-8 text-center text-slate-400">کوئی آئٹم نہیں ملا۔ اوپر نیا آئٹم شامل کریں!</div>`;
+    grid.innerHTML = `
+      <div class="col-span-full p-8 text-center bg-white rounded-xl border border-dashed border-slate-300">
+        <div class="text-4xl mb-2">📦</div>
+        <h4 class="font-bold text-slate-700 text-base mb-1">کوئی آئٹم موجود نہیں ہے</h4>
+        <p class="text-xs text-slate-500 mb-3">بل بنانے کے لیے پہلے دکان کا سامان شامل کریں</p>
+        <button onclick="openAddProductModal()" class="px-4 py-1.5 bg-cyan-700 hover:bg-cyan-800 text-white rounded-lg text-xs font-bold transition shadow">
+          + نیا آئٹم شامل کریں
+        </button>
+      </div>
+    `;
     return;
   }
 
@@ -359,7 +391,7 @@ function renderCart() {
   if (!tbody) return;
 
   if (cart.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">بل میں کوئی آئٹم شامل نہیں ہے۔ بائیں طرف سے کلک کریں!</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">بل میں کوئی آئٹم شامل نہیں ہے۔ دائیں طرف سے کلک کریں!</td></tr>`;
     if (subtotalEl) subtotalEl.innerText = '0 روپے';
     if (grandTotalEl) grandTotalEl.innerText = '0 روپے';
     if (dueEl) dueEl.innerText = '0 روپے';
@@ -448,7 +480,12 @@ function submitNewSale() {
 
   const custId = document.getElementById('saleCustomerSelect')?.value;
   const customers = window.posDB.getCustomers();
-  const cust = customers.find(c => c.id === custId) || { name: 'عام گاہک', phone: '0300-0000000', id: 'CUST-4' };
+
+  let cust = { name: 'عام گاہک (نقد خریدار)', phone: '0300-0000000', id: 'CUST-WALKIN' };
+  if (custId && custId !== 'CUST-WALKIN') {
+    const found = customers.find(c => c.id === custId);
+    if (found) cust = found;
+  }
 
   const subtotal = cart.reduce((sum, c) => sum + c.total, 0);
   const discount = Math.max(0, Number(document.getElementById('cartDiscount')?.value || 0));
@@ -457,6 +494,12 @@ function submitNewSale() {
   const dueAmount = Math.max(0, grandTotal - paidAmount);
   const saleDate = document.getElementById('saleDate')?.value || new Date().toISOString().split('T')[0];
   const saleNotes = document.getElementById('saleNotes')?.value || '';
+
+  if (dueAmount > 0 && cust.id === 'CUST-WALKIN') {
+    if (!confirm('آپ بقایا ادھار رکھ رہے ہیں لیکن کوئی رجسٹرڈ گاہک منتخب نہیں ہے۔ کیا آپ اسی عام گاہک کے نام پر بل بنانا چاہتے ہیں؟')) {
+      return;
+    }
+  }
 
   let paymentType = 'cash';
   if (dueAmount >= grandTotal) {
@@ -610,7 +653,7 @@ function viewAndPrintInvoice(saleId) {
       <!-- Footer Note -->
       <div class="border-t pt-3 text-center text-xs text-slate-500">
         <p>${settings.invoiceFooterNote}</p>
-        <p class="mt-1 font-semibold text-slate-700">Thank you for your business! شکریہ</p>
+        <p class="mt-1 font-semibold text-slate-700">شکریہ! Thank you for your business!</p>
       </div>
     </div>
   `;
@@ -712,7 +755,7 @@ function renderCashBook() {
     });
 
     if (inRows.length === 0) {
-      inTbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400">اس تاریخ میں کوئی آمدن درج نہیں ہوئی</td></tr>`;
+      inTbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400">اس تاریخ میں کوئی آمدن درج نہیں ہوئی</td></tr>`;
     } else {
       inTbody.innerHTML = inRows.join('');
     }
@@ -750,7 +793,7 @@ function renderCashBook() {
     });
 
     if (outRows.length === 0) {
-      outTbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400">اس تاریخ میں کوئی خرچ درج نہیں ہوا</td></tr>`;
+      outTbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">اس تاریخ میں کوئی خرچ درج نہیں ہوا</td></tr>`;
     } else {
       outTbody.innerHTML = outRows.join('');
     }
@@ -800,7 +843,7 @@ function renderCustomers() {
   let customers = window.posDB.getCustomers();
 
   if (search.trim()) {
-    customers = customers.filter(c => c.name.toLowerCase().includes(search) || c.phone.includes(search) || (c.address && c.address.toLowerCase().includes(search)));
+    customers = customers.filter(c => c.name.toLowerCase().includes(search) || (c.phone && c.phone.includes(search)) || (c.address && c.address.toLowerCase().includes(search)));
   }
 
   const totalUdhaar = customers.reduce((sum, c) => sum + Number(c.previousBalance || 0), 0);
@@ -811,7 +854,18 @@ function renderCustomers() {
   if (!tbody) return;
 
   if (customers.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">کوئی کسٹمر نہیں ملا</td></tr>`;
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" class="p-8 text-center text-slate-400">
+          <div class="text-3xl mb-2">👥</div>
+          <p class="font-bold text-slate-600">کوئی کسٹمر / گاہک موجود نہیں ہے</p>
+          <p class="text-xs text-slate-400 mb-3">نیا کسٹمر کھاتہ درج کرنے کے لیے نیچے بٹن پر کلک کریں</p>
+          <button onclick="openAddCustomerModal()" class="px-3 py-1.5 bg-cyan-700 hover:bg-cyan-800 text-white rounded-lg text-xs font-bold shadow transition">
+            + نیا کسٹمر شامل کریں
+          </button>
+        </td>
+      </tr>
+    `;
     return;
   }
 
@@ -824,7 +878,7 @@ function renderCustomers() {
           <div class="font-bold text-base text-cyan-900">${c.name}</div>
           <div class="text-xs text-slate-500">${c.notes || ''}</div>
         </td>
-        <td class="p-3 text-slate-700" dir="ltr">${c.phone}</td>
+        <td class="p-3 text-slate-700" dir="ltr">${c.phone || '-'}</td>
         <td class="p-3 text-slate-600 text-xs">${c.address || '-'}</td>
         <td class="p-3 font-extrabold text-base ${isUdhaar ? 'text-red-600' : 'text-emerald-600'}">
           ${formatNumber(bal)} روپے
@@ -858,7 +912,7 @@ function openAddCustomerModal() {
 
 function submitNewCustomer() {
   const name = document.getElementById('newCustName')?.value;
-  const phone = document.getElementById('newCustPhone')?.value || '0300-0000000';
+  const phone = document.getElementById('newCustPhone')?.value || '';
   const address = document.getElementById('newCustAddress')?.value || '';
   const previousBalance = Number(document.getElementById('newCustPrevBal')?.value || 0);
   const notes = document.getElementById('newCustNotes')?.value || '';
@@ -928,8 +982,8 @@ function viewCustomerLedger(custId) {
   const recoveries = window.posDB.getCashbook().filter(c => c.refId === custId);
 
   document.getElementById('ledgerCustName').innerText = cust.name;
-  document.getElementById('ledgerCustPhone').innerText = cust.phone;
-  document.getElementById('ledgerCustAddress').innerText = cust.address || 'لاہور';
+  document.getElementById('ledgerCustPhone').innerText = cust.phone || '-';
+  document.getElementById('ledgerCustAddress').innerText = cust.address || '-';
   document.getElementById('ledgerCustCurrentBal').innerText = formatNumber(cust.previousBalance) + ' روپے';
 
   // Combine and sort chronologically
@@ -1005,13 +1059,13 @@ function renderStock() {
   let items = window.posDB.getItems();
 
   if (catFilter !== 'ALL') {
-    items = items.filter(i => i.category.includes(catFilter));
+    items = items.filter(i => (i.category || '').includes(catFilter));
   }
   if (search.trim()) {
     items = items.filter(i => i.name.toLowerCase().includes(search) || (i.description && i.description.toLowerCase().includes(search)));
   }
 
-  const totalStockValue = items.reduce((sum, i) => sum + (Number(i.costPrice) * Number(i.stock)), 0);
+  const totalStockValue = items.reduce((sum, i) => sum + (Number(i.costPrice || 0) * Number(i.stock || 0)), 0);
   const totalItemsCount = items.length;
   const lowCount = items.filter(i => Number(i.stock) <= Number(i.minStock)).length;
 
@@ -1021,6 +1075,22 @@ function renderStock() {
 
   const tbody = document.getElementById('stockTbody');
   if (!tbody) return;
+
+  if (items.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7" class="p-8 text-center text-slate-400">
+          <div class="text-3xl mb-2">📦</div>
+          <p class="font-bold text-slate-600">اسٹاک میں کوئی پراڈکٹ موجود نہیں ہے</p>
+          <p class="text-xs text-slate-400 mb-3">نیا سامان شامل کرنے کے لیے نیچے بٹن پر کلک کریں</p>
+          <button onclick="openAddProductModal()" class="px-3 py-1.5 bg-cyan-700 hover:bg-cyan-800 text-white rounded-lg text-xs font-bold shadow transition">
+            + نیا آئٹم / پراڈکٹ شامل کریں
+          </button>
+        </td>
+      </tr>
+    `;
+    return;
+  }
 
   tbody.innerHTML = items.map(item => {
     const isLow = Number(item.stock) <= Number(item.minStock);
@@ -1289,7 +1359,7 @@ function exportMonthlyReportToCSV() {
   const encodedUri = encodeURI(csvContent);
   const link = document.createElement('a');
   link.setAttribute('href', encodedUri);
-  link.setAttribute('download', `Monthly_Sales_Report_${selectedMonth}.csv`);
+  link.setAttribute('download', `Ahmad_Gate_Shop_Report_${selectedMonth}.csv`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -1322,7 +1392,7 @@ function saveCompanySettings() {
 
   window.posDB.saveSettings(settings);
   initUI();
-  alert('کمپنی کی سیٹنگز اور معلومات کامیابی سے محفوظ ہو گئیں!');
+  alert('شاپ کی معلومات کامیابی سے محفوظ ہو گئیں!');
 }
 
 function downloadFullBackup() {
@@ -1330,7 +1400,7 @@ function downloadFullBackup() {
   const downloadAnchor = document.createElement('a');
   const dateStr = new Date().toISOString().split('T')[0];
   downloadAnchor.setAttribute('href', dataStr);
-  downloadAnchor.setAttribute('download', `Gate_and_Mesh_POS_Backup_${dateStr}.json`);
+  downloadAnchor.setAttribute('download', `Ahmad_Gate_Shop_Backup_${dateStr}.json`);
   document.body.appendChild(downloadAnchor);
   downloadAnchor.click();
   downloadAnchor.remove();
@@ -1352,7 +1422,7 @@ function triggerImportBackup(event) {
 }
 
 function resetToSampleDemoData() {
-  if (confirm('کیا آپ واقعی تمام ریکارڈز ری سیٹ کر کے ابتدائی ڈیمو ڈیٹا واپس لانا چاہتے ہیں؟')) {
+  if (confirm('کیا آپ واقعی تمام ڈیٹا صاف کر کے 0 کرنا چاہتے ہیں؟')) {
     window.posDB.resetDefaults();
     location.reload();
   }
